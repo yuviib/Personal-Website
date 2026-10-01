@@ -11,10 +11,18 @@ const TAG_HUES = ["text-signal/70", "text-spark/70", "text-emerald-400/70", "tex
 
 const projects = [
     {
+        title: "MCP Relay Harness",
+        filename: "mcp-relay-harness.ts",
+        description: "Fault-tolerant edge relay multiplexing real-time agent event streams behind a single upstream connection per feed. Restored stream resumability with a bounded 200-event replay buffer and an incremental SSE parser built in Rust/WASM that holds state across events split at arbitrary byte offsets. Closed a full authentication bypass across 7 routes behind a 144-test suite on real workerd, verifying zero silent event loss under fault injection while cutting repeat-query latency 14x with a content-addressed cache.",
+        tech: ["TypeScript", "Rust", "Cloudflare Workers", "Durable Objects", "Real-Time Streaming"],
+        github: "https://github.com/yuviib/harness-way",
+        external: "https://mcp-relay-harness-dashboard.ybains-dev.workers.dev"
+    },
+    {
         title: "RavenMap",
         filename: "ravenmap-advisor.py",
-        description: "Deterministic AI academic planning system for Carleton University students. Eliminates mathematical reasoning errors by enforcing deterministic execution through MCP-style tool closures within a LangGraph agent, and prevents out-of-context policy citations via a pgvector hybrid RAG pipeline combining exact code pre-filtering with 768D Gemini embeddings.",
-        tech: ["Python", "LangGraph", "FastAPI", "React"],
+        description: "Deterministic agentic academic planning system automating degree planning for 250+ Carleton University students by modeling prerequisites as a Directed Acyclic Graph (DAG). Generates multi-year schedules from a stated goal, cutting planning time 95% while satisfying every prerequisite, with request latency, uptime, and throughput instrumented through Grafana dashboards.",
+        tech: ["Python", "LangGraph", "FastAPI", "React", "PostgreSQL"],
         github: "https://github.com/yuviib/RavenMap",
         external: "https://ravenmap.app"
     },
@@ -29,8 +37,8 @@ const projects = [
     {
         title: "Aura-Grid",
         filename: "aura-grid.py",
-        description: "Distributed agentic fraud detection platform. A multi-agent LangGraph swarm with localized LLaMA 3.2 inference over ActionCable WebSockets and Redis pub/sub delivers fraud verdicts at sub-30ms latency. ML inference is decoupled from the transaction thread via an event-driven Kafka architecture using the Asynchronous Saga Pattern, with Protobuf inter-service contracts for schema-safe model I/O.",
-        tech: ["Python", "Ruby on Rails", "LangGraph"],
+        description: "Distributed real-time fraud detection platform delivering verdicts at sub-30ms by decoupling inference from the transaction path with event-driven Kafka. A multi-agent LangGraph swarm enforces Protobuf contracts across distributed agent services, broadcasting real-time verdicts through Redis pub/sub.",
+        tech: ["Python", "Kafka", "Redis", "Protobuf", "LangGraph", "Docker"],
         github: "https://github.com/yuviib/Aura-Mesh",
         external: null
     },

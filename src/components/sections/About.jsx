@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code2, Layers, Cloud, BrainCircuit, Wrench, Terminal } from "lucide-react";
+import { Code2, Cloud, Activity, BrainCircuit, Terminal } from "lucide-react";
 import Reveal from "../Reveal";
 import TiltCard from "../TiltCard";
 
@@ -16,11 +16,10 @@ const SkillBadge = ({ children, accent }) => (
 );
 
 const SKILL_GROUPS = [
-    { category: "Languages", icon: Code2, items: ["Java", "Python", "JavaScript/TypeScript", "Ruby", "C/C++", "Golang", "SQL", "HTML/CSS", "Bash"] },
-    { category: "Frameworks", icon: Layers, items: ["Spring Boot", "React.js", "Node.js", "Express.js", "FastAPI", "Flask", "React Native", "LangChain", "LangGraph"] },
-    { category: "Systems & Cloud", icon: Cloud, items: ["Kubernetes", "Docker", "AWS", "GCP", "pgvector", "Kafka", "Airflow", "PostgreSQL", "Redis"] },
-    { category: "AI/ML", icon: BrainCircuit, items: ["PyTorch", "TensorFlow", "OpenCV", "YOLOv8", "Pandas", "NumPy", "Pydantic"] },
-    { category: "Tools", icon: Wrench, items: ["Git", "Linux/Unix", "CI/CD (GitLab, Jenkins)", "Helm", "Jira", "Agile", "Claude Code", "Cursor"] },
+    { category: "Languages", icon: Code2, items: ["Go", "Python", "TypeScript", "Java", "Rust", "JavaScript", "C", "C++", "SQL"] },
+    { category: "Distributed Systems & Cloud", icon: Cloud, items: ["Kubernetes", "Docker", "Kafka", "ArgoCD", "Ansible", "AWS", "Azure", "Cloudflare Workers"] },
+    { category: "Observability & Data", icon: Activity, items: ["OpenTelemetry", "Grafana", "CloudWatch", "Metrics", "Tracing", "Alerting", "PostgreSQL", "Redis"] },
+    { category: "AI & Tooling", icon: BrainCircuit, items: ["LangGraph", "MCP", "RAG", "vLLM", "PyTorch", "Claude Code", "Cursor", "Git", "CI/CD", "Linux/Unix"] },
 ];
 
 const About = () => {
