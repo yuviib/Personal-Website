@@ -8,7 +8,7 @@ const SPARK_RGB = '155, 106, 241';
 const LAYER_COUNT = 5;
 
 function buildLayers(width, height, isMobile) {
-    const counts = isMobile ? [3, 4, 5, 4, 3] : [5, 8, 10, 8, 5];
+    const counts = isMobile ? [5, 7, 9, 7, 5] : [10, 15, 19, 15, 10];
     const marginX = width * 0.08;
     const usableWidth = width - marginX * 2;
 
@@ -79,8 +79,8 @@ const MatrixBackground = () => {
 
             // ambient hub glow behind the core layer
             const coreX = layers[CORE_LAYER]?.[0]?.x ?? width / 2;
-            const hubGradient = ctx.createRadialGradient(coreX, height / 2, 0, coreX, height / 2, height * 0.4);
-            hubGradient.addColorStop(0, `rgba(${SIGNAL_RGB}, 0.05)`);
+            const hubGradient = ctx.createRadialGradient(coreX, height / 2, 0, coreX, height / 2, height * 0.55);
+            hubGradient.addColorStop(0, `rgba(${SIGNAL_RGB}, 0.14)`);
             hubGradient.addColorStop(1, `rgba(${SIGNAL_RGB}, 0)`);
             ctx.fillStyle = hubGradient;
             ctx.fillRect(0, 0, width, height);
@@ -90,8 +90,8 @@ const MatrixBackground = () => {
                 const dx = (nodeA.x + nodeB.x) / 2 - mouseRef.current.x;
                 const dy = (nodeA.y + nodeB.y) / 2 - mouseRef.current.y;
                 const near = Math.sqrt(dx * dx + dy * dy) < 180;
-                ctx.strokeStyle = near ? `rgba(${SIGNAL_RGB}, 0.22)` : `rgba(${SIGNAL_RGB}, 0.07)`;
-                ctx.lineWidth = 0.6;
+                ctx.strokeStyle = near ? `rgba(${SIGNAL_RGB}, 0.4)` : `rgba(${SIGNAL_RGB}, 0.16)`;
+                ctx.lineWidth = near ? 1 : 0.75;
                 ctx.beginPath();
                 ctx.moveTo(nodeA.x, nodeA.y);
                 ctx.lineTo(nodeB.x, nodeB.y);
@@ -109,20 +109,18 @@ const MatrixBackground = () => {
                     const dy = node.y - mouseRef.current.y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
                     const near = dist < 160;
-                    const r = (near ? 2.6 : 1.6) + (isCore ? 0.7 : 0);
-                    const baseAlpha = (near ? 0.9 : 0.45) + (isCore ? 0.15 : 0);
+                    const r = (near ? 4.2 : 2.6) + (isCore ? 1 : 0);
+                    const baseAlpha = (near ? 1 : 0.75) + (isCore ? 0.15 : 0);
 
                     ctx.fillStyle = `rgba(${SIGNAL_RGB}, ${Math.min(baseAlpha, 1)})`;
                     ctx.beginPath();
                     ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
                     ctx.fill();
 
-                    if (near || isCore) {
-                        ctx.fillStyle = `rgba(${SIGNAL_RGB}, ${isCore ? 0.1 : 0.12})`;
-                        ctx.beginPath();
-                        ctx.arc(node.x, node.y, isCore ? 12 : 10, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
+                    ctx.fillStyle = `rgba(${SIGNAL_RGB}, ${isCore ? 0.22 : near ? 0.2 : 0.1})`;
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, isCore ? 20 : near ? 18 : 10, 0, Math.PI * 2);
+                    ctx.fill();
                 });
             });
 
@@ -135,14 +133,14 @@ const MatrixBackground = () => {
             ctx.save();
             ctx.translate(inputX, height / 2);
             ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = `rgba(${SIGNAL_RGB}, 0.3)`;
+            ctx.fillStyle = `rgba(${SIGNAL_RGB}, 0.45)`;
             ctx.textAlign = 'center';
             ctx.fillText('INPUT LAYER', 0, 0);
             ctx.restore();
             ctx.save();
             ctx.translate(outputX, height / 2);
             ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = `rgba(${SPARK_RGB}, 0.3)`;
+            ctx.fillStyle = `rgba(${SPARK_RGB}, 0.45)`;
             ctx.textAlign = 'center';
             ctx.fillText('OUTPUT LAYER', 0, 0);
             ctx.restore();
@@ -205,14 +203,14 @@ const MatrixBackground = () => {
 
             {/* Blueprint grid */}
             <div
-                className="absolute inset-0 opacity-[0.05] pointer-events-none"
+                className="absolute inset-0 opacity-[0.09] pointer-events-none"
                 style={{
                     backgroundImage: `linear-gradient(rgba(${SIGNAL_RGB}, 0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(${SIGNAL_RGB}, 0.4) 1px, transparent 1px)`,
                     backgroundSize: '56px 56px',
                 }}
             />
 
-            <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full opacity-80 pointer-events-none" />
+            <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full pointer-events-none" />
 
             {/* Scanlines */}
             <div
