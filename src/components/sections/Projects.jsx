@@ -2,13 +2,16 @@ import React from 'react';
 import { Card, CardContent, CardHeader } from "../ui/card";
 import {
     Folder, Github, ExternalLink, ShieldCheck, Zap, CheckCircle2,
-    Users, Clock, TrendingUp, Workflow, Database, Target, Eye,
+    Users, Clock, TrendingUp, Workflow, Database,
 } from "lucide-react";
 import Reveal from "../Reveal";
 import TiltCard from "../TiltCard";
 import ProjectVisual from "../ProjectVisual";
 import SectionHeading from "../SectionHeading";
 import { getTechIcon } from "../../lib/techIcons";
+import mcpRelayHarnessImg from "../../assets/mcp-relay-harness.jpg";
+import ravenMapImg from "../../assets/ravenmap.jpg";
+import nextternImg from "../../assets/nexttern.jpg";
 
 // Tailwind's scanner needs each full class string to appear literally in the
 // source — it can't resolve `border-${accent}/25` at build time — so dynamic
@@ -32,6 +35,7 @@ const projects = [
     {
         title: "MCP Relay Harness",
         filename: "mcp-relay-harness.ts",
+        image: mcpRelayHarnessImg,
         description: "Fault-tolerant edge relay multiplexing real-time agent event streams behind a single upstream connection per feed. Restored stream resumability with a bounded 200-event replay buffer and an incremental SSE parser built in Rust/WASM that holds state across events split at arbitrary byte offsets. Closed a full authentication bypass across 7 routes behind a 144-test suite on real workerd, verifying zero silent event loss under fault injection while cutting repeat-query latency 14x with a content-addressed cache.",
         tech: ["TypeScript", "Rust", "Cloudflare Workers", "Durable Objects", "Real-Time Streaming"],
         stats: [
@@ -45,6 +49,7 @@ const projects = [
     {
         title: "RavenMap",
         filename: "ravenmap-advisor.py",
+        image: ravenMapImg,
         description: "Deterministic agentic academic planning system automating degree planning for 250+ Carleton University students by modeling prerequisites as a Directed Acyclic Graph (DAG). Generates multi-year schedules from a stated goal, cutting planning time 95% while satisfying every prerequisite, with request latency, uptime, and throughput instrumented through Grafana dashboards.",
         tech: ["Python", "LangGraph", "FastAPI", "React", "PostgreSQL"],
         stats: [
@@ -82,6 +87,7 @@ const projects = [
     {
         title: "Nexttern (Distributed Internship Platform)",
         filename: "nexttern-platform.java",
+        image: nextternImg,
         description: "A comprehensive hub for students to navigate their tech careers. Automates the aggregation of 500+ fresh internship listings weekly for hundreds of concurrent users, and generates personalized, AI-driven project roadmaps to boost their resumes.",
         tech: ["Java", "Spring Boot", "React", "AWS (Lambda, DynamoDB)", "PostgreSQL RLS", "RAG", "gemini-api"],
         stats: [
@@ -90,30 +96,6 @@ const projects = [
         ],
         github: "https://github.com/yuviib/Nexttern",
         external: "https://devpost.com/software/nexttern"
-    },
-    {
-        title: "RoadWise (AI/ML Potholes App)",
-        filename: "roadwise-cv.py",
-        description: "An intelligent mobile application that monitors road conditions to keep drivers safe. Processes live footage to detect potholes with 95% accuracy and provides cities with a detailed dashboard to efficiently plan infrastructure repairs.",
-        tech: ["React Native", "Python", "FastAPI", "PostgreSQL", "OpenCV", "YOLOv8"],
-        stats: [
-            { icon: Target, label: "95% detection accuracy" },
-            { icon: Eye, label: "live footage processing" },
-        ],
-        github: null,
-        external: null
-    },
-    {
-        title: "NHL Goal Alert System",
-        filename: "nhl-tracker.py",
-        description: "An automated live-tracking application for Edmonton Oilers hockey games. Operates 24/7 in the cloud to send instant SMS alerts directly to fans' phones the moment a goal is scored.",
-        tech: ["Python", "Twilio", "Railway", "REST API"],
-        stats: [
-            { icon: Clock, label: "24/7 uptime" },
-            { icon: Zap, label: "instant SMS alerts" },
-        ],
-        github: "https://github.com/yuviib/NHL-Goal-Alert-System",
-        external: null
     },
     {
         title: "FantasyML (NFL-Fantasy System)",
@@ -142,7 +124,7 @@ const Projects = () => {
                         <Reveal key={project.title} delay={(index % 4) * 0.06}>
                             <TiltCard className="h-full">
                             <Card className={`group h-full flex flex-col overflow-hidden border border-border/50 bg-card/30 rounded-xl transition-all duration-300 hover:-translate-y-1 ${cls.hoverBorder}`}>
-                                <ProjectVisual tech={project.tech} accent={accent} />
+                                <ProjectVisual tech={project.tech} accent={accent} image={project.image} title={project.title} />
 
                                 <CardHeader className="flex-row items-center justify-between gap-2 border-b border-border/40 pb-3">
                                     <div className={`flex items-center gap-2 ${cls.dim}`}>

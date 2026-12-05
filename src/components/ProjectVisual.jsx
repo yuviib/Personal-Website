@@ -10,9 +10,21 @@ const LAYOUTS = [
 ];
 
 // A compact "system diagram" built from the project's own tech stack instead of
-// generic decoration — a stand-in for a real screenshot, swappable later by
-// dropping an <img> into this same slot.
-const ProjectVisual = ({ tech, accent }) => {
+// generic decoration — a stand-in for a real screenshot. When a project supplies
+// an `image`, that renders in this same slot instead.
+const ProjectVisual = ({ tech, accent, image, title }) => {
+    if (image) {
+        return (
+            <div className="relative h-48 overflow-hidden border-b border-border/50 bg-surface-2">
+                <img
+                    src={image}
+                    alt={`${title} screenshot`}
+                    className="h-full w-full object-cover object-top"
+                />
+            </div>
+        );
+    }
+
     const nodes = tech.slice(0, 3);
     const layout = LAYOUTS[nodes.length % 2];
     const accentVar = accent === 'spark' ? '--spark' : '--signal';

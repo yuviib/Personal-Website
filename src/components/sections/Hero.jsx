@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, ExternalLink } from "lucide-react";
+import heroPhoto from '../../assets/hero-photo.jpg';
 
 const SOCIAL_LINK_CLASS =
     "inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors text-sm";
@@ -37,20 +38,31 @@ const Hero = () => {
                         Portfolio
                     </motion.div>
 
-                    <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-[0.95] break-words">
-                        <span className="block whitespace-nowrap text-foreground min-h-[1.05em]">
-                            {text}
-                            <span className="text-signal animate-pulse" aria-hidden="true">_</span>
-                        </span>
-                        <motion.span
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                            className="block text-signal"
-                        >
-                            Software Engineer
-                        </motion.span>
-                    </h1>
+                    <div className="flex items-center gap-8 lg:gap-12">
+                        <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-[0.95] break-words">
+                            <span className="block whitespace-nowrap text-foreground min-h-[1.05em]">
+                                {text}
+                                <span className="text-signal animate-pulse" aria-hidden="true">_</span>
+                            </span>
+                            <motion.span
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                                className="block text-signal"
+                            >
+                                Software Engineer
+                            </motion.span>
+                        </h1>
+
+                        <motion.img
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                            src={heroPhoto}
+                            alt="Yuvraj Bains"
+                            className="hidden sm:block h-28 w-28 md:h-40 md:w-40 lg:h-48 lg:w-48 shrink-0 rounded-2xl object-cover shadow-lg"
+                        />
+                    </div>
 
                     <motion.p
                         initial={{ opacity: 0, y: 10 }}
