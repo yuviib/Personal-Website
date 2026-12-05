@@ -60,7 +60,12 @@ const Hero = () => {
                             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                             src={heroPhoto}
                             alt="Yuvraj Bains"
-                            className="hidden sm:block h-28 w-28 md:h-40 md:w-40 lg:h-48 lg:w-48 shrink-0 rounded-2xl object-cover shadow-lg"
+                            width={900}
+                            height={1200}
+                            loading="eager"
+                            fetchpriority="high"
+                            decoding="async"
+                            className="hidden sm:block h-36 w-36 md:h-56 md:w-56 lg:h-72 lg:w-72 xl:h-80 xl:w-80 shrink-0 rounded-2xl object-cover shadow-lg"
                         />
                     </div>
 

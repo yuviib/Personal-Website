@@ -19,6 +19,10 @@ const ProjectVisual = ({ tech, accent, image, title }) => {
                 <img
                     src={image}
                     alt={`${title} screenshot`}
+                    width={1000}
+                    height={474}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top"
                 />
             </div>

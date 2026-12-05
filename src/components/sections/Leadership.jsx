@@ -45,6 +45,8 @@ const Leadership = () => {
                                 <img
                                     src="/leadership-photo.jpg"
                                     alt="Yuvraj presenting at a Carleton AI Society workshop"
+                                    loading="lazy"
+                                    decoding="async"
                                     className="absolute inset-0 h-full w-full object-cover"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-l from-background via-background/20 to-transparent md:from-transparent md:via-transparent md:to-background/30" />
