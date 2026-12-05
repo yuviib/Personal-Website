@@ -7,23 +7,6 @@ const SOCIAL_LINK_CLASS =
     "inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors text-sm";
 
 const Hero = () => {
-    const [text, setText] = React.useState("");
-    const fullText = "Yuvraj Bains";
-
-    React.useEffect(() => {
-        let i = 0;
-        const typingInterval = setInterval(() => {
-            if (i < fullText.length) {
-                setText(fullText.slice(0, i + 1));
-                i++;
-            } else {
-                clearInterval(typingInterval);
-            }
-        }, 90);
-
-        return () => clearInterval(typingInterval);
-    }, []);
-
     return (
         <section id="home" className="min-h-[92vh] flex flex-col justify-center relative pt-28 pb-16 overscroll-none px-4 sm:px-6 lg:px-10">
             <div className="z-10 w-full max-w-7xl mx-auto">
@@ -41,8 +24,7 @@ const Hero = () => {
                     <div className="flex items-center gap-8 lg:gap-12">
                         <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-[0.95] break-words">
                             <span className="block whitespace-nowrap text-foreground min-h-[1.05em]">
-                                {text}
-                                <span className="text-signal animate-pulse" aria-hidden="true">_</span>
+                                Yuvraj Bains
                             </span>
                             <motion.span
                                 initial={{ opacity: 0, y: 10 }}
