@@ -47,8 +47,9 @@ const Experience = () => {
     return (
         <section id="experience" className="py-20 px-4 md:px-0 max-w-6xl mx-auto">
             <Reveal className="space-y-2 mb-12">
-                <p className="text-spark font-mono text-sm">{'// section.experience'}</p>
+                <p className="text-spark font-mono text-sm">{'// eval_suite.run(career_history)'}</p>
                 <h2 className="font-display text-4xl font-bold text-foreground">Work <span className="text-spark text-glow-spark">Experience</span></h2>
+                <p className="text-xs font-mono text-muted-foreground">{ROLES.length} roles evaluated</p>
             </Reveal>
 
             <Timeline items={ROLES} />

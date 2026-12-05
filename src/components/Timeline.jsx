@@ -1,95 +1,84 @@
 import React from 'react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 import Reveal from './Reveal';
-import TiltCard from './TiltCard';
 import CompanyBadge from './CompanyBadge';
 
-// Alternating left/right timeline, desktop-only — collapses to a single
-// left-anchored column on mobile where there isn't room for two sides.
-// Each entry splits across the centerline: the card (title, company,
-// bullets) on one side, plain date/location meta on the other.
+// "RBC (Royal Bank of Canada)" -> "rbc" · "Nokia, AI Infrastructure" -> "nokia-ai-infrastructure"
+const slugify = (org) => org.split('(')[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+
+// A console-style eval log instead of a left/right centerline timeline — each
+// role renders as one test-run block: command header, assertions (the real
+// resume bullets), tech tags. Status is derived honestly from the data (an
+// open-ended "Present" period reads as RUNNING, a closed range reads as
+// PASS) — never invented.
 const Timeline = ({ items }) => {
     return (
-        <div className="relative">
-            <div
-                className="absolute left-7 md:left-1/2 top-2 bottom-2 w-px bg-border md:-translate-x-1/2"
-                aria-hidden="true"
-            />
+        <div className="flex flex-col gap-6">
+            {items.map((item, i) => {
+                const accent = item.accent || 'signal';
+                const accentClasses = accent === 'signal'
+                    ? { text: 'text-signal', glow: 'node-glow', chip: 'border-signal/25 bg-signal/5 text-signal' }
+                    : { text: 'text-spark', glow: 'node-glow-spark', chip: 'border-spark/25 bg-spark/5 text-spark' };
+                const running = item.period.includes('Present');
 
-            <div className="flex flex-col gap-14 md:gap-16">
-                {items.map((item, i) => {
-                    const isLeft = i % 2 === 0;
-                    const accent = item.accent || 'signal';
-                    const accentClasses = accent === 'signal'
-                        ? { text: 'text-signal', glow: 'node-glow' }
-                        : { text: 'text-spark', glow: 'node-glow-spark' };
-
-                    const card = (
-                        <TiltCard className="w-full" maxTilt={3}>
-                            <div className={`terminal-card p-5 md:p-6 ${accentClasses.glow}`}>
-                                <div className="flex flex-wrap items-center gap-2 mb-1">
-                                    <h3 className="text-lg md:text-xl font-bold text-foreground font-display">{item.title}</h3>
-                                    {item.status && (
-                                        <span className="rounded-full border border-spark/30 bg-spark/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wide text-spark">
-                                            {item.status}
-                                        </span>
-                                    )}
+                return (
+                    <Reveal key={item.title + item.org} delay={i * 0.08} y={20}>
+                        <div className={`terminal-card p-5 md:p-7 ${accentClasses.glow}`}>
+                            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-border/50">
+                                <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                                    <span className={accentClasses.text} aria-hidden="true">$</span>
+                                    eval run --suite={slugify(item.org)}
                                 </div>
-
-                                <div className={`font-semibold mb-4 font-mono text-sm ${accentClasses.text}`}>{item.org}</div>
-
-                                <ul className="space-y-2.5 text-muted-foreground list-disc list-inside text-sm leading-relaxed font-mono">
-                                    {item.bullets.map((bullet) => (
-                                        <li key={bullet}>{bullet}</li>
-                                    ))}
-                                </ul>
+                                <span
+                                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-mono uppercase tracking-wide ${
+                                        running
+                                            ? 'border-amber-400/30 bg-amber-400/5 text-amber-400'
+                                            : 'border-emerald-400/30 bg-emerald-400/5 text-emerald-400'
+                                    }`}
+                                >
+                                    {running ? <Loader2 size={11} className="animate-spin" aria-hidden="true" /> : <CheckCircle2 size={11} aria-hidden="true" />}
+                                    {running ? 'running' : 'pass'}
+                                </span>
                             </div>
-                        </TiltCard>
-                    );
 
-                    const meta = (
-                        <div className="pt-1 font-mono">
-                            <div className="text-sm text-foreground/90">{item.period}</div>
-                            <div className="text-sm text-muted-foreground mt-1">{item.location}</div>
-                        </div>
-                    );
-
-                    return (
-                        <Reveal
-                            key={item.title + item.org}
-                            delay={i * 0.08}
-                            x={isLeft ? -20 : 20}
-                            y={0}
-                            className="relative pl-20 md:pl-0 md:grid md:grid-cols-2 md:gap-x-16 md:items-start"
-                        >
-                            <div className="absolute left-0 top-0 md:left-1/2 md:-translate-x-1/2 z-10">
+                            <div className="flex items-start gap-4 mb-5">
                                 <CompanyBadge
                                     initials={item.badge}
                                     logoSrc={item.logoSrc}
                                     logoSlug={item.logoSlug}
                                     fill={item.logoFill}
                                     accent={accent}
-                                    size={56}
+                                    size={48}
                                 />
+                                <div className="min-w-0">
+                                    <h3 className="text-lg md:text-xl font-bold text-foreground font-display">{item.title}</h3>
+                                    <div className={`font-semibold font-mono text-sm ${accentClasses.text}`}>{item.org}</div>
+                                    <div className="text-xs text-muted-foreground font-mono mt-0.5">{item.period} · {item.location}</div>
+                                </div>
                             </div>
 
-                            {/* mobile: meta sits right under the node, card follows */}
-                            <div className="md:hidden mb-4">{meta}</div>
+                            <ul className="space-y-2 mb-5">
+                                {item.bullets.map((bullet) => (
+                                    <li key={bullet} className="flex gap-2 text-sm leading-relaxed text-muted-foreground font-mono">
+                                        <CheckCircle2 size={14} className={`mt-0.5 flex-shrink-0 ${accentClasses.text}`} aria-hidden="true" />
+                                        <span>{bullet}</span>
+                                    </li>
+                                ))}
+                            </ul>
 
-                            {isLeft ? (
-                                <>
-                                    <div className="md:pr-10">{card}</div>
-                                    <div className="hidden md:block pl-10">{meta}</div>
-                                </>
-                            ) : (
-                                <>
-                                    <div className="hidden md:block pr-10 text-right">{meta}</div>
-                                    <div className="md:pl-10">{card}</div>
-                                </>
+                            {item.tech?.length > 0 && (
+                                <div className="flex flex-wrap gap-2 pt-4 border-t border-border/50">
+                                    {item.tech.map((t) => (
+                                        <span key={t} className={`rounded-full border px-2.5 py-0.5 text-[11px] font-mono ${accentClasses.chip}`}>
+                                            {t}
+                                        </span>
+                                    ))}
+                                </div>
                             )}
-                        </Reveal>
-                    );
-                })}
-            </div>
+                        </div>
+                    </Reveal>
+                );
+            })}
         </div>
     );
 };
