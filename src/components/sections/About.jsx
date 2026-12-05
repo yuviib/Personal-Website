@@ -1,11 +1,11 @@
 import React from 'react';
-import { Code2, Cloud, Activity, BrainCircuit, Terminal } from "lucide-react";
+import { Database, BrainCircuit, Server, Activity, Terminal, ArrowRight, ArrowDown } from "lucide-react";
 import Reveal from "../Reveal";
 import TiltCard from "../TiltCard";
 
 const SkillBadge = ({ children, accent }) => (
     <span
-        className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors font-mono ${
+        className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold transition-colors font-mono ${
             accent === 'spark'
                 ? 'border-spark/20 bg-spark/5 text-spark hover:bg-spark/10 hover:border-spark/50'
                 : 'border-signal/20 bg-signal/5 text-signal hover:bg-signal/10 hover:border-signal/50'
@@ -15,12 +15,16 @@ const SkillBadge = ({ children, accent }) => (
     </span>
 );
 
-const SKILL_GROUPS = [
-    { category: "Languages", icon: Code2, items: ["Go", "Python", "TypeScript", "Java", "Rust", "JavaScript", "C", "C++", "SQL"] },
-    { category: "Distributed Systems & Cloud", icon: Cloud, items: ["Kubernetes", "Docker", "Kafka", "ArgoCD", "Ansible", "AWS", "Azure", "Cloudflare Workers"] },
-    { category: "Observability & Data", icon: Activity, items: ["OpenTelemetry", "Grafana", "CloudWatch", "Metrics", "Tracing", "Alerting", "PostgreSQL", "Redis"] },
-    { category: "AI & Tooling", icon: BrainCircuit, items: ["LangGraph", "MCP", "RAG", "vLLM", "PyTorch", "Claude Code", "Cursor", "Git", "CI/CD", "Linux/Unix"] },
+// The stack reframed as the pipeline it actually ships through, instead of a
+// flat word-cloud grouped by generic category labels.
+const PIPELINE = [
+    { stage: "Ingest", icon: Database, accent: 'signal', items: ["SQL", "PostgreSQL", "Redis", "Kafka", "RAG", "MCP"] },
+    { stage: "Model", icon: BrainCircuit, accent: 'spark', items: ["Python", "Go", "TypeScript", "Java", "Rust", "PyTorch", "LangGraph", "vLLM"] },
+    { stage: "Serve", icon: Server, accent: 'signal', items: ["Kubernetes", "Docker", "ArgoCD", "Ansible", "AWS", "Azure", "Cloudflare Workers", "CI/CD"] },
+    { stage: "Observe", icon: Activity, accent: 'spark', items: ["OpenTelemetry", "Grafana", "CloudWatch", "Metrics", "Tracing", "Alerting"] },
 ];
+
+const WORKBENCH = ["Git", "Linux/Unix", "Cursor", "Claude Code"];
 
 const About = () => {
     return (
@@ -56,27 +60,48 @@ const About = () => {
                 <Reveal delay={0.1} className="lg:col-span-3">
                     <div className="terminal-card p-6 md:p-7">
                         <div className="flex items-center gap-2 text-spark/70 mb-6">
-                            <Code2 size={14} aria-hidden="true" />
-                            <span className="text-xs font-mono">capabilities.json</span>
+                            <BrainCircuit size={14} aria-hidden="true" />
+                            <span className="text-xs font-mono">pipeline.json</span>
                         </div>
 
-                        <div className="space-y-6">
-                            {SKILL_GROUPS.map(({ category, icon: Icon, items }, i) => {
-                                const accent = i % 2 === 0 ? 'signal' : 'spark';
-                                return (
-                                    <div key={category} className={i > 0 ? 'pt-6 border-t border-border/50' : ''}>
-                                        <div className={`flex items-center gap-2 mb-3 font-mono text-sm font-medium ${accent === 'signal' ? 'text-signal' : 'text-spark'}`}>
-                                            <Icon size={16} aria-hidden="true" />
-                                            {category}
+                        <div className="flex flex-col md:flex-row items-stretch gap-3">
+                            {PIPELINE.map((stage, i) => (
+                                <React.Fragment key={stage.stage}>
+                                    <div
+                                        className={`flex-1 rounded-lg border p-3.5 ${
+                                            stage.accent === 'signal' ? 'border-signal/20 bg-signal/[0.03]' : 'border-spark/20 bg-spark/[0.03]'
+                                        }`}
+                                    >
+                                        <div
+                                            className={`flex items-center gap-1.5 mb-2.5 font-mono text-xs font-semibold uppercase tracking-wide ${
+                                                stage.accent === 'signal' ? 'text-signal' : 'text-spark'
+                                            }`}
+                                        >
+                                            <stage.icon size={14} aria-hidden="true" />
+                                            {stage.stage}
                                         </div>
-                                        <div className="flex flex-wrap gap-2">
-                                            {items.map((item) => (
-                                                <SkillBadge key={item} accent={accent}>{item}</SkillBadge>
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {stage.items.map((item) => (
+                                                <SkillBadge key={item} accent={stage.accent}>{item}</SkillBadge>
                                             ))}
                                         </div>
                                     </div>
-                                );
-                            })}
+
+                                    {i < PIPELINE.length - 1 && (
+                                        <div className="flex md:flex-col items-center justify-center text-muted-foreground/30 py-1 md:py-0" aria-hidden="true">
+                                            <ArrowDown size={16} className="md:hidden" />
+                                            <ArrowRight size={16} className="hidden md:block" />
+                                        </div>
+                                    )}
+                                </React.Fragment>
+                            ))}
+                        </div>
+
+                        <div className="mt-5 pt-5 border-t border-border/50 flex flex-wrap items-center gap-2">
+                            <span className="text-xs font-mono text-muted-foreground mr-1">daily tools:</span>
+                            {WORKBENCH.map((item) => (
+                                <SkillBadge key={item} accent="signal">{item}</SkillBadge>
+                            ))}
                         </div>
                     </div>
                 </Reveal>
