@@ -8,17 +8,18 @@ The site is a lightweight, front-end portfolio intended to present projects and 
 
 ## Key technologies
 
-- React (JSX)
-- Material UI (MUI) for layout and components
-- react-icons for branded icons
-- Plain CSS and custom fonts for styling
+- React 19 (JSX), bootstrapped with Create React App
+- Tailwind CSS + a small set of shadcn/ui-style primitives (Radix Slot, class-variance-authority)
+- Framer Motion for scroll/entry animations
+- lucide-react for iconography
+- EmailJS for the contact form (client-side, no backend)
 
 ## Notable features
 
-- Responsive project showcase with interactive cards and GitHub links
-- Animated section titles and subtle UI transitions
+- Animated neural-network canvas background with a reduced-motion fallback
+- Responsive project showcase with interactive cards and GitHub/live links
+- Working contact form wired through EmailJS
 - Simple, componentized structure for easy content updates
-<!-- Resume removed from repository -->
 
 ## Contact
 

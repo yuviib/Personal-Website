@@ -1,6 +1,5 @@
 import React from 'react';
 import { Github, Linkedin, ExternalLink } from 'lucide-react';
-import Reveal from './Reveal';
 
 const LINKS = [
     { label: 'GitHub', href: 'https://github.com/yuviib', icon: Github },
@@ -11,15 +10,8 @@ const LINKS = [
 const Footer = () => {
     return (
         <footer className="relative border-t border-border/60 mt-12">
-            <div className="max-w-6xl mx-auto px-4 py-16 md:py-20">
-                <Reveal>
-                    <p className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold leading-snug max-w-2xl text-foreground">
-                        Always training on the next problem —
-                        <span className="text-signal"> let's build</span> something worth shipping.
-                    </p>
-                </Reveal>
-
-                <div className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-t border-border/60 pt-6">
+            <div className="max-w-6xl mx-auto px-4 py-10">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                     <span className="font-mono text-sm text-signal">
                         <span aria-hidden="true">&gt;_</span> yuvraj.bains
                     </span>

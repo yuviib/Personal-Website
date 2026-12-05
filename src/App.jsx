@@ -7,6 +7,7 @@ import About from './components/sections/About';
 import Experience from './components/sections/Experience';
 import Leadership from './components/sections/Leadership';
 import Projects from './components/sections/Projects';
+import Contact from './components/sections/Contact';
 import Footer from './components/Footer';
 import { Toaster } from './components/ui/sonner';
 
@@ -24,6 +25,7 @@ function App() {
           <Experience />
           <Leadership />
           <Projects />
+          <Contact />
         </main>
 
         <Footer />
