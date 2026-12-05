@@ -79,8 +79,9 @@ const Navbar = () => {
                 <div className="flex items-center justify-between px-5 py-3 md:px-8">
                     <button
                         onClick={() => scrollToSection('home')}
-                        className="font-mono text-sm font-semibold text-signal drop-shadow-[0_0_8px_rgba(45,179,251,0.4)]"
+                        className="flex items-center gap-2 font-mono text-sm font-semibold text-signal drop-shadow-[0_0_8px_rgba(45,179,251,0.4)]"
                     >
+                        <span className="h-1.5 w-1.5 rounded-full bg-signal animate-node-pulse" aria-hidden="true" />
                         <span aria-hidden="true">&gt;_</span> yuvraj.bains
                     </button>
 
@@ -93,6 +94,7 @@ const Navbar = () => {
                                     active === link.id ? 'text-signal' : 'text-muted-foreground hover:text-foreground'
                                 }`}
                                 aria-current={active === link.id ? 'true' : undefined}
+                                aria-label={`Go to ${link.label} section`}
                             >
                                 {active === link.id && (
                                     <motion.span
@@ -101,7 +103,7 @@ const Navbar = () => {
                                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                                     />
                                 )}
-                                <span className="relative">{link.label}</span>
+                                <span className="relative">{link.label.toLowerCase()}()</span>
                             </button>
                         ))}
 
@@ -147,8 +149,9 @@ const Navbar = () => {
                                             ? 'text-signal bg-signal/10'
                                             : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                                     }`}
+                                    aria-label={`Go to ${link.label} section`}
                                 >
-                                    {link.label}
+                                    {link.label.toLowerCase()}()
                                 </button>
                             ))}
 
