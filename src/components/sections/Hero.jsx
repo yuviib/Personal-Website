@@ -26,7 +26,7 @@ const Hero = () => {
     return (
         <section id="home" className="min-h-[92vh] flex flex-col justify-center relative pt-28 pb-16 overscroll-none px-4 sm:px-6 lg:px-10">
             <div className="z-10 w-full max-w-7xl mx-auto">
-                <div className="max-w-3xl">
+                <div className="max-w-5xl">
                     <motion.div
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -37,8 +37,8 @@ const Hero = () => {
                         Portfolio
                     </motion.div>
 
-                    <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-[0.95] break-words">
-                        <span className="block text-foreground min-h-[1.05em]">
+                    <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-[0.95] break-words">
+                        <span className="block whitespace-nowrap text-foreground min-h-[1.05em]">
                             {text}
                             <span className="text-signal animate-pulse" aria-hidden="true">_</span>
                         </span>
