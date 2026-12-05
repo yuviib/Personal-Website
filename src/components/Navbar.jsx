@@ -8,6 +8,7 @@ const LINKS = [
     { id: 'experience', label: 'Experience' },
     { id: 'leadership', label: 'Leadership' },
     { id: 'projects', label: 'Projects' },
+    { id: 'competencies', label: 'Rubric' },
 ];
 
 const SOCIALS = [

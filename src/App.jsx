@@ -7,6 +7,7 @@ import About from './components/sections/About';
 import Experience from './components/sections/Experience';
 import Leadership from './components/sections/Leadership';
 import Projects from './components/sections/Projects';
+import CompetencyRubric from './components/sections/CompetencyRubric';
 import Footer from './components/Footer';
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
           <Experience />
           <Leadership />
           <Projects />
+          <CompetencyRubric />
         </main>
 
         <Footer />

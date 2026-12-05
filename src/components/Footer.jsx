@@ -9,8 +9,8 @@ const LINKS = [
 ];
 
 // Real count of <section> elements rendered in App.jsx (Home, About, Experience,
-// Leadership, Projects) — update if a section is added or removed there.
-const SECTIONS_RENDERED = 5;
+// Leadership, Projects, Competencies) — update if a section is added or removed there.
+const SECTIONS_RENDERED = 6;
 
 const formatElapsed = (ms) => {
     const totalSeconds = Math.floor(ms / 1000);
