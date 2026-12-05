@@ -1,15 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Button } from "../ui/button";
-import { Github, Linkedin, ExternalLink, ChevronDown } from "lucide-react";
+import { Github, Linkedin, ExternalLink } from "lucide-react";
 
-// All three social buttons share one state machine: dark by default,
-// solid signal-blue fill on hover with dark text so it stays readable
-// instead of blue-on-blue.
-const SOCIAL_BTN_CLASS =
-    "gap-2 border-border bg-background text-foreground hover:bg-signal hover:text-primary-foreground hover:border-signal font-mono transition-colors w-full justify-center";
-
-const FIELD_LABEL_CLASS = "block text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground/60 mb-1.5";
+const SOCIAL_LINK_CLASS =
+    "inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors text-sm";
 
 const Hero = () => {
     const [text, setText] = React.useState("");
@@ -30,106 +24,88 @@ const Hero = () => {
     }, []);
 
     return (
-        <section id="home" className="min-h-[90vh] flex flex-col justify-center relative pt-28 pb-16 overscroll-none px-4 sm:px-6 lg:px-10">
-            {/* Telemetry chrome — decorative HUD, scoped to the hero so it scrolls away with it */}
-            <div className="absolute top-6 left-4 text-[10px] text-signal/30 space-y-1 pointer-events-none uppercase tracking-widest hidden lg:block" aria-hidden="true">
-                <div>[ NETWORK_DEPTH: 5 LAYERS ]</div>
-                <div>[ ACTIVATION: GELU ]</div>
-                <div>[ FORWARD_PASS: RUNNING ]</div>
-            </div>
-            <div className="absolute bottom-6 right-4 text-[10px] text-spark/30 space-y-1 pointer-events-none uppercase tracking-widest text-right hidden lg:block" aria-hidden="true">
-                <div>GRAD_FLOW: STABLE</div>
-                <div>DEVICE: CLIENT_GPU</div>
-            </div>
-
-            <div className="z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-12 items-end">
-                {/* Left: the big typographic statement — no card, no border, just type on the live network */}
-                <div className="lg:col-span-8 text-left">
+        <section id="home" className="min-h-[92vh] flex flex-col justify-center relative pt-28 pb-16 overscroll-none px-4 sm:px-6 lg:px-10">
+            <div className="z-10 w-full max-w-7xl mx-auto">
+                <div className="max-w-3xl">
                     <motion.div
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="inline-flex items-center gap-2 mb-6 text-signal font-mono text-xs md:text-sm"
+                        className="flex items-center gap-2 mb-7 text-muted-foreground font-mono text-xs uppercase tracking-[0.3em]"
                     >
                         <span className="h-1.5 w-1.5 rounded-full bg-signal animate-node-pulse" aria-hidden="true" />
-                        <span>~/portfolio $ whoami</span>
+                        Portfolio
                     </motion.div>
 
-                    <h1 className="font-display text-7xl sm:text-8xl lg:text-[8.5rem] xl:text-[9.5rem] font-bold tracking-tight text-foreground leading-[0.95] min-h-[1.1em] break-words">
-                        {text}
-                        <span className="text-signal animate-pulse" aria-hidden="true">_</span>
+                    <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-[0.95] break-words">
+                        <span className="block text-foreground min-h-[1.05em]">
+                            {text}
+                            <span className="text-signal animate-pulse" aria-hidden="true">_</span>
+                        </span>
+                        <motion.span
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                            className="block text-signal"
+                        >
+                            Software Engineer
+                        </motion.span>
                     </h1>
 
                     <motion.p
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                        className="mt-6 max-w-xl text-base md:text-xl text-muted-foreground leading-relaxed"
+                        transition={{ duration: 0.5, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                        className="mt-8 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed"
                     >
-                        I specialize in <span className="text-foreground">AI Agentic Systems</span> & <span className="text-spark">Machine Learning</span>
+                        Software Engineering student at Carleton University building production AI agent
+                        systems and the cloud infrastructure that runs them.
                     </motion.p>
-                </div>
 
-                {/* Right: a compact data panel — status, role, links — distinct from the
-                    headline instead of stacked centered underneath it */}
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-4 lg:border-l lg:border-border/60 lg:pl-8 space-y-6"
-                >
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] md:text-xs uppercase tracking-[0.15em] text-emerald-400/80">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-node-pulse" aria-hidden="true" />
-                        status: online
-                    </div>
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                        className="mt-10 flex items-center gap-8 flex-wrap"
+                    >
+                        <a
+                            href="#projects"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                            className="inline-flex items-center justify-center rounded-full bg-signal px-7 py-3 font-display font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 hover:shadow-[0_0_30px_hsl(var(--signal)/0.35)]"
+                        >
+                            View Projects
+                        </a>
 
-                    <div>
-                        <span className={FIELD_LABEL_CLASS}>role</span>
-                        <p className="font-mono text-sm md:text-base text-muted-foreground">
-                            Software Engineering @ <span className="text-signal">Carleton University</span>
-                        </p>
-                    </div>
-
-                    <div>
-                        <span className={FIELD_LABEL_CLASS}>specialization</span>
-                        <p className="font-mono text-sm md:text-base text-muted-foreground">
-                            AI Agentic Systems, Machine Learning
-                        </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 pt-2">
-                        <Button variant="outline" className={SOCIAL_BTN_CLASS} asChild>
-                            <a href="https://github.com/yuviib" target="_blank" rel="noopener noreferrer">
-                                <Github size={16} />
+                        <div className="flex items-center gap-5">
+                            <a href="https://github.com/yuviib" target="_blank" rel="noopener noreferrer" className={SOCIAL_LINK_CLASS}>
+                                <Github size={16} aria-hidden="true" />
                                 GitHub
                             </a>
-                        </Button>
-                        <Button variant="outline" className={SOCIAL_BTN_CLASS} asChild>
-                            <a href="https://www.linkedin.com/in/yuvrajbains00/" target="_blank" rel="noopener noreferrer">
-                                <Linkedin size={16} />
+                            <a href="https://www.linkedin.com/in/yuvrajbains00/" target="_blank" rel="noopener noreferrer" className={SOCIAL_LINK_CLASS}>
+                                <Linkedin size={16} aria-hidden="true" />
                                 LinkedIn
                             </a>
-                        </Button>
-                        <Button variant="outline" className={SOCIAL_BTN_CLASS} asChild>
-                            <a href="https://devpost.com/yuvraajbains" target="_blank" rel="noopener noreferrer">
-                                <ExternalLink size={16} />
+                            <a href="https://devpost.com/yuvraajbains" target="_blank" rel="noopener noreferrer" className={SOCIAL_LINK_CLASS}>
+                                <ExternalLink size={16} aria-hidden="true" />
                                 Devpost
                             </a>
-                        </Button>
-                    </div>
-                </motion.div>
+                        </div>
+                    </motion.div>
+                </div>
             </div>
 
-            <motion.button
-                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+            <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.6 }}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-signal transition-colors"
-                aria-label="Scroll to about section"
+                transition={{ duration: 0.5, delay: 1 }}
+                className="absolute bottom-10 left-4 sm:left-6 lg:left-10 flex items-center gap-3 text-muted-foreground"
             >
-                <ChevronDown size={22} className="animate-bounce" />
-            </motion.button>
+                <span className="h-px w-10 bg-border" aria-hidden="true" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em]">Scroll to explore</span>
+            </motion.div>
         </section>
     );
 };

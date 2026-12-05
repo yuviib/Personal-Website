@@ -8,8 +8,8 @@ const SPARK_RGB = '155, 106, 241';
 const LAYER_COUNT = 5;
 
 function buildLayers(width, height, isMobile) {
-    const counts = isMobile ? [5, 7, 9, 7, 5] : [10, 15, 19, 15, 10];
-    const marginX = width * 0.08;
+    const counts = isMobile ? [2, 3, 3, 3, 2] : [3, 4, 5, 4, 3];
+    const marginX = width * 0.1;
     const usableWidth = width - marginX * 2;
 
     const layers = counts.map((count, layerIndex) => {
@@ -30,7 +30,7 @@ function buildLayers(width, height, isMobile) {
     for (let l = 0; l < LAYER_COUNT - 1; l++) {
         layers[l].forEach((nodeA) => {
             layers[l + 1].forEach((nodeB) => {
-                if (Math.random() < 0.4) edges.push([nodeA, nodeB]);
+                if (Math.random() < 0.22) edges.push([nodeA, nodeB]);
             });
         });
     }
@@ -38,8 +38,9 @@ function buildLayers(width, height, isMobile) {
     return { layers, edges };
 }
 
-// A NeuralBackground: a layered, forward-pass-animated network standing in for
-// literal "neural network" imagery instead of a generic particle mesh.
+// A quiet, simplified stand-in for "neural network" imagery — a handful of
+// softly-pulsing connected nodes with occasional forward-pass pulses. Kept
+// deliberately sparse: it's ambient texture behind the page, not the focus.
 const MatrixBackground = () => {
     const canvasRef = useRef(null);
     const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
@@ -69,97 +70,65 @@ const MatrixBackground = () => {
             const fromLayer = Math.floor(Math.random() * (LAYER_COUNT - 1));
             const from = layers[fromLayer][Math.floor(Math.random() * layers[fromLayer].length)];
             const to = layers[fromLayer + 1][Math.floor(Math.random() * layers[fromLayer + 1].length)];
-            pulses.push({ from, to, t: 0, speed: 0.012 + Math.random() * 0.01, spark: Math.random() < 0.28 });
+            pulses.push({ from, to, t: 0, speed: 0.01 + Math.random() * 0.008, spark: Math.random() < 0.3 });
         };
-
-        const CORE_LAYER = 2; // widest hidden layer — the visual hub of the network
 
         const drawFrame = () => {
             ctx.clearRect(0, 0, width, height);
-
-            // ambient hub glow behind the core layer
-            const coreX = layers[CORE_LAYER]?.[0]?.x ?? width / 2;
-            const hubGradient = ctx.createRadialGradient(coreX, height / 2, 0, coreX, height / 2, height * 0.55);
-            hubGradient.addColorStop(0, `rgba(${SIGNAL_RGB}, 0.14)`);
-            hubGradient.addColorStop(1, `rgba(${SIGNAL_RGB}, 0)`);
-            ctx.fillStyle = hubGradient;
-            ctx.fillRect(0, 0, width, height);
 
             // fixed inter-layer edges
             edges.forEach(([nodeA, nodeB]) => {
                 const dx = (nodeA.x + nodeB.x) / 2 - mouseRef.current.x;
                 const dy = (nodeA.y + nodeB.y) / 2 - mouseRef.current.y;
-                const near = Math.sqrt(dx * dx + dy * dy) < 180;
-                ctx.strokeStyle = near ? `rgba(${SIGNAL_RGB}, 0.4)` : `rgba(${SIGNAL_RGB}, 0.16)`;
-                ctx.lineWidth = near ? 1 : 0.75;
+                const near = Math.sqrt(dx * dx + dy * dy) < 160;
+                ctx.strokeStyle = near ? `rgba(${SIGNAL_RGB}, 0.3)` : `rgba(${SIGNAL_RGB}, 0.1)`;
+                ctx.lineWidth = 0.75;
                 ctx.beginPath();
                 ctx.moveTo(nodeA.x, nodeA.y);
                 ctx.lineTo(nodeB.x, nodeB.y);
                 ctx.stroke();
             });
 
-            // nodes — the core layer runs brighter and larger, as the network's hub
-            layers.forEach((layer, layerIndex) => {
-                const isCore = layerIndex === CORE_LAYER;
+            // nodes
+            layers.forEach((layer) => {
                 layer.forEach((node) => {
                     if (!prefersReduced) {
-                        node.y = node.baseY + Math.sin(frame * 0.008 + node.phase) * 6;
+                        node.y = node.baseY + Math.sin(frame * 0.006 + node.phase) * 5;
                     }
                     const dx = node.x - mouseRef.current.x;
                     const dy = node.y - mouseRef.current.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    const near = dist < 160;
-                    const r = (near ? 4.2 : 2.6) + (isCore ? 1 : 0);
-                    const baseAlpha = (near ? 1 : 0.75) + (isCore ? 0.15 : 0);
+                    const near = Math.sqrt(dx * dx + dy * dy) < 140;
+                    const r = near ? 3.4 : 2;
+                    const alpha = near ? 0.9 : 0.55;
 
-                    ctx.fillStyle = `rgba(${SIGNAL_RGB}, ${Math.min(baseAlpha, 1)})`;
+                    ctx.fillStyle = `rgba(${SIGNAL_RGB}, ${alpha})`;
                     ctx.beginPath();
                     ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
                     ctx.fill();
 
-                    ctx.fillStyle = `rgba(${SIGNAL_RGB}, ${isCore ? 0.22 : near ? 0.2 : 0.1})`;
-                    ctx.beginPath();
-                    ctx.arc(node.x, node.y, isCore ? 20 : near ? 18 : 10, 0, Math.PI * 2);
-                    ctx.fill();
+                    if (near) {
+                        ctx.fillStyle = `rgba(${SIGNAL_RGB}, 0.12)`;
+                        ctx.beginPath();
+                        ctx.arc(node.x, node.y, 14, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
                 });
             });
 
-            // INPUT / OUTPUT flanking labels — spells out the metaphor
-            ctx.save();
-            ctx.font = '10px "JetBrains Mono", monospace';
-            ctx.textBaseline = 'middle';
-            const inputX = (layers[0]?.[0]?.x ?? 0) - 22;
-            const outputX = (layers[LAYER_COUNT - 1]?.[0]?.x ?? width) + 22;
-            ctx.save();
-            ctx.translate(inputX, height / 2);
-            ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = `rgba(${SIGNAL_RGB}, 0.45)`;
-            ctx.textAlign = 'center';
-            ctx.fillText('INPUT LAYER', 0, 0);
-            ctx.restore();
-            ctx.save();
-            ctx.translate(outputX, height / 2);
-            ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = `rgba(${SPARK_RGB}, 0.45)`;
-            ctx.textAlign = 'center';
-            ctx.fillText('OUTPUT LAYER', 0, 0);
-            ctx.restore();
-            ctx.restore();
-
-            // forward-pass activation pulses
+            // forward-pass activation pulses — occasional, not constant
             if (!prefersReduced) {
                 pulses.forEach((p) => {
                     p.t += p.speed;
                     const x = p.from.x + (p.to.x - p.from.x) * p.t;
                     const y = p.from.y + (p.to.y - p.from.y) * p.t;
                     const color = p.spark ? SPARK_RGB : SIGNAL_RGB;
-                    ctx.fillStyle = `rgba(${color}, ${0.9 * (1 - p.t * 0.15)})`;
+                    ctx.fillStyle = `rgba(${color}, ${0.8 * (1 - p.t * 0.15)})`;
                     ctx.beginPath();
-                    ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+                    ctx.arc(x, y, 2, 0, Math.PI * 2);
                     ctx.fill();
                 });
                 pulses = pulses.filter((p) => p.t < 1);
-                if (frame % 6 === 0 && pulses.length < 32) spawnPulse();
+                if (frame % 20 === 0 && pulses.length < 6) spawnPulse();
             }
 
             frame++;
@@ -192,32 +161,25 @@ const MatrixBackground = () => {
     }, []);
 
     return (
-        <div className="fixed top-0 left-0 w-full h-full -z-10 bg-background overflow-hidden font-mono">
+        <div className="fixed top-0 left-0 w-full h-full -z-10 bg-background overflow-hidden">
             {/* Interactive spotlight */}
             <div
                 className="absolute inset-0 pointer-events-none transition-opacity duration-1000"
                 style={{
-                    background: `radial-gradient(800px circle at ${mousePos.x}px ${mousePos.y}px, rgba(${SIGNAL_RGB}, 0.07), transparent 80%)`,
-                }}
-            />
-
-            {/* Blueprint grid */}
-            <div
-                className="absolute inset-0 opacity-[0.09] pointer-events-none"
-                style={{
-                    backgroundImage: `linear-gradient(rgba(${SIGNAL_RGB}, 0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(${SIGNAL_RGB}, 0.4) 1px, transparent 1px)`,
-                    backgroundSize: '56px 56px',
+                    background: `radial-gradient(800px circle at ${mousePos.x}px ${mousePos.y}px, rgba(${SIGNAL_RGB}, 0.06), transparent 80%)`,
                 }}
             />
 
             <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full pointer-events-none" />
 
-            {/* Scanlines */}
+            {/* Legibility scrim — softly darkens the vertical band where content
+                actually sits (the page's max-w-7xl column) so body text stays
+                readable regardless of what the network is doing behind it, while
+                the far edges stay clear so the network still reads as full-bleed. */}
             <div
-                className="absolute inset-0 pointer-events-none opacity-[0.02]"
+                className="absolute inset-0 pointer-events-none"
                 style={{
-                    background: 'linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%)',
-                    backgroundSize: '100% 4px',
+                    background: `linear-gradient(to right, transparent, hsl(var(--background) / 0.6) 14%, hsl(var(--background) / 0.6) 86%, transparent)`,
                 }}
             />
         </div>
