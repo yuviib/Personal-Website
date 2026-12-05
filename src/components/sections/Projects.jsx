@@ -7,6 +7,7 @@ import {
 import Reveal from "../Reveal";
 import TiltCard from "../TiltCard";
 import ProjectVisual from "../ProjectVisual";
+import SectionHeading from "../SectionHeading";
 import { getTechIcon } from "../../lib/techIcons";
 
 // Tailwind's scanner needs each full class string to appear literally in the
@@ -14,16 +15,14 @@ import { getTechIcon } from "../../lib/techIcons";
 // accent styling is resolved through this literal lookup table instead.
 const ACCENT_CLASSES = {
     signal: {
-        glow: 'node-glow',
+        hoverBorder: 'hover:border-signal/40',
         dim: 'text-signal/70',
-        text: 'text-signal',
         groupHoverTitle: 'text-foreground group-hover:text-signal',
         chip: 'border-signal/25 bg-signal/5 text-signal',
     },
     spark: {
-        glow: 'node-glow-spark',
+        hoverBorder: 'hover:border-spark/40',
         dim: 'text-spark/70',
-        text: 'text-spark',
         groupHoverTitle: 'text-foreground group-hover:text-spark',
         chip: 'border-spark/25 bg-spark/5 text-spark',
     },
@@ -133,10 +132,7 @@ const projects = [
 const Projects = () => {
     return (
         <section id="projects" className="py-20 max-w-7xl mx-auto">
-            <Reveal className="space-y-2 mb-10">
-                <p className="text-signal font-mono text-sm">{'// section.projects'}</p>
-                <h2 className="font-display text-4xl font-bold text-foreground">Featured <span className="text-spark text-glow-spark">Projects</span></h2>
-            </Reveal>
+            <SectionHeading eyebrow="Projects" title={<>Featured <span className="text-spark">Projects</span></>} />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {projects.map((project, index) => {
@@ -145,10 +141,10 @@ const Projects = () => {
                     return (
                         <Reveal key={project.title} delay={(index % 4) * 0.06}>
                             <TiltCard className="h-full">
-                            <Card className={`terminal-card group h-full flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 ${cls.glow}`}>
+                            <Card className={`group h-full flex flex-col overflow-hidden border border-border/50 bg-card/30 rounded-xl transition-all duration-300 hover:-translate-y-1 ${cls.hoverBorder}`}>
                                 <ProjectVisual tech={project.tech} accent={accent} />
 
-                                <CardHeader className="flex-row items-center justify-between gap-2 border-b border-border/50 pb-3">
+                                <CardHeader className="flex-row items-center justify-between gap-2 border-b border-border/40 pb-3">
                                     <div className={`flex items-center gap-2 ${cls.dim}`}>
                                         <Folder className="w-4 h-4" aria-hidden="true" />
                                         <span className="text-xs font-mono">{project.filename}</span>
@@ -175,7 +171,7 @@ const Projects = () => {
                                         {project.stats.map(({ icon: Icon, label }) => (
                                             <span
                                                 key={label}
-                                                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-mono font-medium ${cls.chip}`}
+                                                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${cls.chip}`}
                                             >
                                                 <Icon size={12} aria-hidden="true" />
                                                 {label}
@@ -183,7 +179,7 @@ const Projects = () => {
                                         ))}
                                     </div>
 
-                                    <p className="text-muted-foreground text-sm mb-6 leading-relaxed font-mono">
+                                    <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
                                         {project.description}
                                     </p>
 
@@ -191,7 +187,7 @@ const Projects = () => {
                                         {project.tech.map((t) => {
                                             const Icon = getTechIcon(t);
                                             return (
-                                                <span key={t} className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
+                                                <span key={t} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                                                     <Icon size={13} aria-hidden="true" />
                                                     {t}
                                                 </span>

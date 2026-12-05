@@ -1,6 +1,6 @@
 import React from 'react';
-import Reveal from '../Reveal';
 import Timeline from '../Timeline';
+import SectionHeading from '../SectionHeading';
 
 const ROLES = [
     {
@@ -46,11 +46,7 @@ const ROLES = [
 const Experience = () => {
     return (
         <section id="experience" className="py-20 max-w-7xl mx-auto">
-            <Reveal className="space-y-2 mb-12">
-                <p className="text-spark font-mono text-sm">{'// eval_suite.run(career_history)'}</p>
-                <h2 className="font-display text-4xl font-bold text-foreground">Work <span className="text-spark text-glow-spark">Experience</span></h2>
-                <p className="text-xs font-mono text-muted-foreground">{ROLES.length} roles evaluated</p>
-            </Reveal>
+            <SectionHeading eyebrow="Experience" accent="spark" title={<>Work <span className="text-spark">Experience</span></>} />
 
             <Timeline items={ROLES} />
         </section>

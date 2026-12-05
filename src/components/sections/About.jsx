@@ -1,10 +1,11 @@
 import React from 'react';
-import { Database, BrainCircuit, Server, Activity, Terminal, ArrowRight, ArrowDown } from "lucide-react";
+import { Database, BrainCircuit, Server, Activity, ArrowRight, ArrowDown } from "lucide-react";
 import Reveal from "../Reveal";
+import SectionHeading from "../SectionHeading";
 
 const SkillBadge = ({ children, accent }) => (
     <span
-        className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold transition-colors font-mono ${
+        className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium transition-colors ${
             accent === 'spark'
                 ? 'border-spark/20 bg-spark/5 text-spark hover:bg-spark/10 hover:border-spark/50'
                 : 'border-signal/20 bg-signal/5 text-signal hover:bg-signal/10 hover:border-signal/50'
@@ -25,43 +26,25 @@ const PIPELINE = [
 
 const WORKBENCH = ["Git", "Linux/Unix", "Cursor", "Claude Code"];
 
-const BIO = [
-    "I'm a Software Engineering student at Carleton University with a passion for building scalable, impactful software. From full-stack web apps to AI-driven automation pipelines, I love tackling complex problems with clean, efficient code.",
-    "My experience spans across cloud infrastructure, machine learning, and modern web development. I'm driven by curiosity and always looking for the next challenge to push my skills further.",
-];
-
-// A single config-document card instead of the two-card grid used before —
-// the bio reads as a header comment block, the pipeline as the body, so the
-// whole section is one artifact rather than a pair of side-by-side panels.
 const About = () => {
     return (
         <section id="about" className="py-20 max-w-7xl mx-auto">
-            <Reveal className="space-y-2 mb-10">
-                <p className="text-signal font-mono text-sm">{'// section.about'}</p>
-                <h2 className="font-display text-4xl font-bold text-foreground">About <span className="text-signal">Me</span></h2>
-            </Reveal>
+            <SectionHeading eyebrow="About" title={<>About <span className="text-signal">Me</span></>} />
 
-            <Reveal>
-                <div className="terminal-card p-6 md:p-10">
-                    <div className="flex items-center gap-2 mb-6 text-signal/70">
-                        <Terminal size={14} aria-hidden="true" />
-                        <span className="text-xs font-mono">agent.config.yaml</span>
-                    </div>
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-x-16 gap-y-10">
+                <Reveal className="lg:col-span-2">
+                    <p className="text-lg text-muted-foreground leading-relaxed">
+                        I'm a Software Engineering student at Carleton University with a passion for building
+                        scalable, impactful software. From full-stack web apps to AI-driven automation pipelines,
+                        I love tackling complex problems with clean, efficient code.
+                    </p>
+                    <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
+                        My experience spans cloud infrastructure, machine learning, and modern web development —
+                        always looking for the next challenge to push my skills further.
+                    </p>
+                </Reveal>
 
-                    <div className="space-y-3 mb-9 pl-4 border-l-2 border-border/60">
-                        {BIO.map((paragraph) => (
-                            <p key={paragraph} className="font-mono text-sm text-muted-foreground leading-relaxed">
-                                <span className="text-muted-foreground/40 select-none">{'# '}</span>
-                                {paragraph}
-                            </p>
-                        ))}
-                    </div>
-
-                    <div className="flex items-center gap-2 mb-5 text-spark/70">
-                        <BrainCircuit size={14} aria-hidden="true" />
-                        <span className="text-xs font-mono">pipeline:</span>
-                    </div>
-
+                <Reveal delay={0.1} className="lg:col-span-3">
                     <div className="flex flex-col md:flex-row items-stretch gap-3">
                         {PIPELINE.map((stage, i) => (
                             <React.Fragment key={stage.stage}>
@@ -71,7 +54,7 @@ const About = () => {
                                     }`}
                                 >
                                     <div
-                                        className={`flex items-center gap-1.5 mb-2.5 font-mono text-xs font-semibold uppercase tracking-wide ${
+                                        className={`flex items-center gap-1.5 mb-2.5 text-xs font-semibold uppercase tracking-wide ${
                                             stage.accent === 'signal' ? 'text-signal' : 'text-spark'
                                         }`}
                                     >
@@ -96,13 +79,13 @@ const About = () => {
                     </div>
 
                     <div className="mt-6 pt-5 border-t border-border/50 flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-mono text-muted-foreground mr-1">daily tools:</span>
+                        <span className="text-xs text-muted-foreground mr-1">Daily tools:</span>
                         {WORKBENCH.map((item) => (
                             <SkillBadge key={item} accent="signal">{item}</SkillBadge>
                         ))}
                     </div>
-                </div>
-            </Reveal>
+                </Reveal>
+            </div>
         </section>
     );
 };

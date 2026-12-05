@@ -80,10 +80,10 @@ const Navbar = () => {
                 <div className="flex items-center justify-between px-5 py-3 md:px-8">
                     <button
                         onClick={() => scrollToSection('home')}
-                        className="flex items-center gap-2 font-mono text-sm font-semibold text-signal drop-shadow-[0_0_8px_rgba(45,179,251,0.4)]"
+                        className="flex items-center gap-2 font-display text-sm font-bold text-foreground"
                     >
                         <span className="h-1.5 w-1.5 rounded-full bg-signal animate-node-pulse" aria-hidden="true" />
-                        <span aria-hidden="true">&gt;_</span> yuvraj.bains
+                        Yuvraj Bains
                     </button>
 
                     <div className="hidden md:flex items-center gap-1">
@@ -91,7 +91,7 @@ const Navbar = () => {
                             <button
                                 key={link.id}
                                 onClick={() => scrollToSection(link.id)}
-                                className={`relative rounded-full px-3.5 py-1.5 font-mono text-sm transition-colors duration-200 ${
+                                className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 ${
                                     active === link.id ? 'text-signal' : 'text-muted-foreground hover:text-foreground'
                                 }`}
                                 aria-current={active === link.id ? 'true' : undefined}
@@ -104,7 +104,7 @@ const Navbar = () => {
                                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                                     />
                                 )}
-                                <span className="relative">{link.label.toLowerCase()}()</span>
+                                <span className="relative">{link.label}</span>
                             </button>
                         ))}
 
@@ -145,14 +145,14 @@ const Navbar = () => {
                                 <button
                                     key={link.id}
                                     onClick={() => scrollToSection(link.id)}
-                                    className={`min-h-[44px] rounded-xl px-4 text-left font-mono text-sm transition-colors ${
+                                    className={`min-h-[44px] rounded-xl px-4 text-left text-sm font-medium transition-colors ${
                                         active === link.id
                                             ? 'text-signal bg-signal/10'
                                             : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                                     }`}
                                     aria-label={`Go to ${link.label} section`}
                                 >
-                                    {link.label.toLowerCase()}()
+                                    {link.label}
                                 </button>
                             ))}
 
