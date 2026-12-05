@@ -12,13 +12,11 @@ The site is a lightweight, front-end portfolio intended to present projects and 
 - Tailwind CSS + a small set of shadcn/ui-style primitives (Radix Slot, class-variance-authority)
 - Framer Motion for scroll/entry animations
 - lucide-react for iconography
-- EmailJS for the contact form (client-side, no backend)
 
 ## Notable features
 
 - Animated neural-network canvas background with a reduced-motion fallback
 - Responsive project showcase with interactive cards and GitHub/live links
-- Working contact form wired through EmailJS
 - Simple, componentized structure for easy content updates
 
 ## Contact

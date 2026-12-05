@@ -7,9 +7,7 @@ import About from './components/sections/About';
 import Experience from './components/sections/Experience';
 import Leadership from './components/sections/Leadership';
 import Projects from './components/sections/Projects';
-import Contact from './components/sections/Contact';
 import Footer from './components/Footer';
-import { Toaster } from './components/ui/sonner';
 
 function App() {
   return (
@@ -17,7 +15,6 @@ function App() {
       <div className="min-h-screen text-foreground font-sans selection:bg-signal/30 selection:text-signal">
         <MatrixBackground />
         <Navbar />
-        <Toaster position="bottom-right" />
 
         <main className="container mx-auto px-4 z-10 relative space-y-24 pb-20">
           <Hero />
@@ -25,7 +22,6 @@ function App() {
           <Experience />
           <Leadership />
           <Projects />
-          <Contact />
         </main>
 
         <Footer />
