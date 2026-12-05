@@ -17,7 +17,7 @@ function App() {
         <MatrixBackground />
         <Navbar />
 
-        <main className="container mx-auto px-4 z-10 relative space-y-24 pb-20">
+        <main className="relative z-10 px-4 sm:px-6 lg:px-10 space-y-24 pb-20">
           <Hero />
           <About />
           <Experience />

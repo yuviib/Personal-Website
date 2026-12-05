@@ -71,7 +71,7 @@ const Navbar = () => {
         <div className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 md:px-8">
             <nav
                 ref={menuRef}
-                className={`w-full max-w-6xl rounded-2xl border transition-all duration-300 ${
+                className={`w-full max-w-7xl rounded-2xl border transition-all duration-300 ${
                     scrolled
                         ? 'border-border bg-background/70 shadow-[0_8px_32px_rgba(0,0,0,0.35)]'
                         : 'border-border/60 bg-background/40'

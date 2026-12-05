@@ -132,7 +132,7 @@ const projects = [
 
 const Projects = () => {
     return (
-        <section id="projects" className="py-20 px-4 md:px-0 max-w-6xl mx-auto">
+        <section id="projects" className="py-20 max-w-7xl mx-auto">
             <Reveal className="space-y-2 mb-10">
                 <p className="text-signal font-mono text-sm">{'// section.projects'}</p>
                 <h2 className="font-display text-4xl font-bold text-foreground">Featured <span className="text-spark text-glow-spark">Projects</span></h2>

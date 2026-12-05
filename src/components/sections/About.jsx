@@ -35,7 +35,7 @@ const BIO = [
 // whole section is one artifact rather than a pair of side-by-side panels.
 const About = () => {
     return (
-        <section id="about" className="py-20 px-4 md:px-0 max-w-5xl mx-auto">
+        <section id="about" className="py-20 max-w-7xl mx-auto">
             <Reveal className="space-y-2 mb-10">
                 <p className="text-signal font-mono text-sm">{'// section.about'}</p>
                 <h2 className="font-display text-4xl font-bold text-foreground">About <span className="text-signal">Me</span></h2>

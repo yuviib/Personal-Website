@@ -33,7 +33,7 @@ const RESULTS = [
 // different color.
 const Leadership = () => {
     return (
-        <section id="leadership" className="py-20 px-4 md:px-0 max-w-6xl mx-auto">
+        <section id="leadership" className="py-20 max-w-7xl mx-auto">
             <Reveal className="space-y-2 mb-10">
                 <p className="text-signal font-mono text-sm">{'// section.leadership'}</p>
                 <h2 className="font-display text-4xl font-bold text-foreground">Leadership</h2>

@@ -36,7 +36,7 @@ const Footer = () => {
 
     return (
         <footer className="relative border-t border-border/60 mt-12">
-            <div className="max-w-6xl mx-auto px-4 py-16 md:py-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 md:py-20">
                 <Reveal className="terminal-card p-6 md:p-8">
                     <div className="flex items-center gap-2 text-spark/70 mb-4">
                         <span className="h-1.5 w-1.5 rounded-full bg-spark/70" aria-hidden="true" />

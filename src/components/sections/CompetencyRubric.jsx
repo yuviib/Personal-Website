@@ -58,7 +58,7 @@ const CATEGORIES = [
 // timeline (Experience) shapes used elsewhere on the page.
 const CompetencyRubric = () => {
     return (
-        <section id="competencies" className="py-20 px-4 md:px-0 max-w-5xl mx-auto">
+        <section id="competencies" className="py-20 max-w-6xl mx-auto">
             <Reveal className="space-y-2 mb-10">
                 <p className="text-spark font-mono text-sm">{'// section.competencies'}</p>
                 <h2 className="font-display text-4xl font-bold text-foreground">Competency <span className="text-spark text-glow-spark">Rubric</span></h2>
